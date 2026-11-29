@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useLanguage } from '@/app/lib/i18n/LanguageContext';
 
 export default function ContactClientView() {
@@ -25,6 +26,31 @@ export default function ContactClientView() {
         </div>
 
         <div className="space-y-4">
+          <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-6 shadow-sm dark:border-emerald-900/40 dark:bg-emerald-950/20">
+            <h2 className="font-serif text-lg font-bold text-zinc-900 dark:text-zinc-100">
+              {isHi ? '🧪 एंड्रॉइड क्लोज्ड टेस्टिंग से जुड़ें' : '🧪 Join Android Closed Testing'}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {isHi
+                ? 'सनातन एंड्रॉइड ऐप अभी Google Play क्लोज्ड टेस्टिंग में है। टेस्टर बनने के लिए अपना Google Play Gmail पता भेजें ताकि हम आपको इंस्टॉल लिंक भेज सकें।'
+                : 'The Sanatan Android App is currently in Google Play Closed Testing prior to public launch. Send your Google Play Gmail address to receive tester access.'}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a
+                href="mailto:mail@sanatan.cc?subject=Join%20Sanatan%20App%20Closed%20Testing&body=Hi%2C%20I%20would%20like%20to%20join%20the%20Sanatan%20Android%20App%20closed%20testing.%20My%20Google%20Play%20Gmail%20is%3A%20"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500"
+              >
+                <span>🧪 {isHi ? 'क्लोज्ड टेस्टिंग ईमेल भेजें' : 'Request via Email'}</span>
+              </a>
+              <Link
+                href="/#closed-testing"
+                className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                <span>{isHi ? 'वेब फॉर्म भरें →' : 'Use Web Form →'}</span>
+              </Link>
+            </div>
+          </div>
+
           <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="font-serif text-lg font-bold text-zinc-900 dark:text-zinc-100">
               {isHi ? 'प्रत्यक्ष ईमेल' : 'Direct Email'}
